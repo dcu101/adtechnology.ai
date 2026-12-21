@@ -182,8 +182,6 @@ page("about.html", "About | AD Technology", f"""
 <div class="card"><h3>{INC_NAME}</h3><p>Delaware corporation with its office in Miami, Florida. Software development and app publishing.</p><address>{addr(INC_ADDR)}</address><p>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a></p></div>
 <div class="card"><h3>{AS_NAME}</h3><p>Türkiye company. Software development and computer programming.</p><address>{addr(AS_ADDR)}</address><p>MERSİS No: {AS_MERSIS}</p></div>
 </div>
-<h2>Leadership</h2>
-<p>Doğancan Uluğ, Founder</p>
 """)
 
 page("contact.html", "Contact | AD Technology", f"""
