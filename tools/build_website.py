@@ -9,22 +9,88 @@ AS_MERSIS = "0091129456700001"
 PHONE_US = "+1 (954) 354-6915"; PHONE_US_TEL = "+19543546915"
 EMAIL = "dcu@adtechnology.ai"
 
+LOGO = ('<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">'
+        '<defs><linearGradient id="adg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/>'
+        '<stop offset="1" stop-color="#22c1c3"/></linearGradient></defs>'
+        '<rect width="32" height="32" rx="8" fill="url(#adg)"/>'
+        '<text x="16" y="21" text-anchor="middle" font-family="-apple-system,Segoe UI,Arial,sans-serif" '
+        'font-size="13" font-weight="800" fill="#fff">AD</text></svg>')
+
+def svg(path):
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" '
+            'stroke-linejoin="round">' + path + '</svg>')
+
+ICON = {
+    "build": svg('<path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/>'),
+    "phone": svg('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>'),
+    "ai": svg('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'),
+    "clock": svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    "spark": svg('<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/>'),
+}
+
 CSS = """
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d2433;background:#fff;line-height:1.6}
-a{color:#2554c7}header{border-bottom:1px solid #e6e8ee}nav,main,.foot{max-width:960px;margin:0 auto;padding:0 24px}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px}nav .brand{font-weight:700;font-size:18px;color:#1d2433;text-decoration:none}
-nav ul{list-style:none;display:flex;gap:20px;margin:0;padding:0}nav ul a{color:#465066;text-decoration:none;font-size:15px}nav ul a:hover{color:#1d2433}
-main{padding-top:48px;padding-bottom:64px}h1{font-size:36px;line-height:1.2;margin:0 0 16px}h2{font-size:22px;margin:40px 0 12px}
-.lead{font-size:19px;color:#465066;max-width:680px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:24px}
-.card{border:1px solid #e6e8ee;border-radius:10px;padding:20px}.hero{padding:40px 0 8px}.tag{display:inline-block;font-size:12px;font-weight:600;color:#2554c7;background:#eef3ff;border-radius:999px;padding:2px 10px;margin-bottom:8px}section{margin-top:56px}.card h3{margin:0 0 8px;font-size:17px}address{font-style:normal}
-footer{background:#f6f7fa;border-top:1px solid #e6e8ee;margin-top:40px}.foot{padding:32px 24px;font-size:14px;color:#465066}
-.foot .ents{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.foot strong{color:#1d2433}.small{font-size:13px;color:#6b7385;margin-top:20px}
-@media(max-width:600px){nav ul{gap:12px}h1{font-size:28px}}
+:root{--ink:#0e1525;--muted:#5a6478;--line:#e7eaf0;--bg2:#f6f8fb;--navy:#0b1220;--a1:#4f7cff;--a2:#22c1c3;--link:#2f5be0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0;align-items:center}
+nav ul a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary,nav ul a.btn-primary{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 8px 24px rgba(79,124,255,.3)}
+.btn-ghost{color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-sm{padding:8px 16px;font-size:14px;box-shadow:none}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:112px 0 120px}
+.hero:before{content:"";position:absolute;width:720px;height:720px;right:-200px;top:-300px;background:radial-gradient(circle,rgba(79,124,255,.45),transparent 65%)}
+.hero:after{content:"";position:absolute;width:600px;height:600px;left:-220px;bottom:-360px;background:radial-gradient(circle,rgba(34,193,195,.35),transparent 65%)}
+.hero .wrap{position:relative;z-index:1}
+.pill{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;color:#cfe0ff;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 14px;margin-bottom:28px}
+.hero h1{font-size:60px;line-height:1.05;letter-spacing:-.03em;margin:0 0 22px;max-width:840px}
+.grad{background:linear-gradient(135deg,#8fb0ff,#5fe3e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:20px;color:#b9c3d6;max-width:640px;margin:0 0 36px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.section{padding:96px 0}.section.alt{background:var(--bg2)}.section.tight{padding-top:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin:0 0 10px}
+h2{font-size:38px;line-height:1.15;letter-spacing:-.02em;margin:0 0 16px}
+.sub{font-size:18px;color:var(--muted);max-width:620px;margin:0 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 12px 32px rgba(14,21,37,.08);transform:translateY(-2px)}
+.card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}.card p{margin:0;color:var(--muted)}
+.icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(79,124,255,.12),rgba(34,193,195,.14));margin-bottom:18px}
+.icon svg{width:22px;height:22px;stroke:var(--link)}
+.project{display:flex;flex-direction:column;justify-content:space-between;min-height:250px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--link);background:#eef3ff;border-radius:999px;padding:3px 10px;margin-bottom:16px}
+.tag.soon{color:#0f8b8d;background:#e3f8f8}
+.more{margin-top:20px;font-weight:600;text-decoration:none}
+address{font-style:normal}
+.ent .meta{font-size:14px;margin:0 0 14px}.ent address,.ent p.c{color:var(--ink);font-size:15px;margin-top:10px}
+.cta{background:var(--navy);color:#fff;border-radius:24px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;width:500px;height:500px;right:-160px;top:-260px;background:radial-gradient(circle,rgba(79,124,255,.4),transparent 65%)}
+.cta>*{position:relative}.cta h2{color:#fff;margin:0 0 6px;font-size:32px}.cta p{color:#b9c3d6;margin:0}
+main.page{padding:72px 0 96px}main.page h1{font-size:44px;letter-spacing:-.02em;line-height:1.1;margin:0 0 18px}
+main.page h2{font-size:26px;margin:44px 0 12px}main.page h3{font-size:18px;margin:28px 0 6px}
+main.page .card h3{margin-top:0}main.page .grid{margin-top:24px}
+.lead{font-size:20px;color:var(--muted);max-width:700px}
+footer{background:var(--navy);color:#9aa6bc;font-size:14px}
+.foot{padding-top:64px;padding-bottom:40px}
+.foot .top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.foot .brand{color:#fff;margin-bottom:12px}.foot strong{color:#fff;display:block;margin-bottom:6px}
+.foot a{color:#cfd8e8}.foot p{margin:0 0 8px}
+.foot .small{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:24px;font-size:13px;color:#7d889e}
+@media(max-width:800px){.hero{padding:80px 0}.hero h1{font-size:40px}h2{font-size:30px}.foot .top{grid-template-columns:1fr}.cta{padding:36px}nav ul{gap:16px}nav ul li.hide{display:none}.section{padding:72px 0}main.page h1{font-size:34px}}
 """
 
 def addr(lines): return "<br>".join(lines)
 
-def page(fname, title, body, lang="en", desc="AD Technology is a software company in Miami and Istanbul that builds and runs its own digital products."):
+DEFAULT_DESC = "AD Technology is a product studio in Miami and Istanbul that builds and runs its own software products: mobile apps, web software and AI tools."
+
+def page(fname, title, body, hero="", lang="en", desc=DEFAULT_DESC):
+    content = hero if hero else f'<main class="page"><div class="wrap">\n{body}\n</div></main>'
     html = f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -32,20 +98,22 @@ def page(fname, title, body, lang="en", desc="AD Technology is a software compan
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
 <link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-<header><nav>
-<a class="brand" href="/">AD Technology</a>
-<ul><li><a href="/about.html">About</a></li><li><a href="/#projects">Projects</a></li><li><a href="/contact.html">Contact</a></li></ul>
-</nav></header>
-<main>
-{body}
-</main>
-<footer><div class="foot">
-<div class="ents">
-<div><strong>{INC_NAME}</strong><br>{INC_NOTE}<br><address>{addr(INC_ADDR)}</address>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a><br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></div>
-<div><strong>{AS_NAME}</strong><br><address>{addr(AS_ADDR)}</address>MERSİS No: {AS_MERSIS}<br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></div>
+<header><div class="wrap"><nav>
+<a class="brand" href="/">{LOGO}AD Technology</a>
+<ul><li class="hide"><a href="/about.html">About</a></li><li class="hide"><a href="/#projects">Projects</a></li><li><a class="btn btn-primary btn-sm" href="/contact.html">Contact</a></li></ul>
+</nav></div></header>
+{content}
+<footer><div class="wrap foot">
+<div class="top">
+<div><a class="brand" href="/">{LOGO}AD Technology</a><p>A product studio building and running its own software products, from Miami and Istanbul.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<div><strong>{INC_NAME}</strong><p>{INC_NOTE}</p><address>{addr(INC_ADDR)}</address><p>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a></p></div>
+<div><strong>{AS_NAME}</strong><address>{addr(AS_ADDR)}</address><p>MERSİS No: {AS_MERSIS}</p></div>
 </div>
 <p class="small">© 2026 {INC_NAME} and {AS_NAME}. <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></p>
 </div></footer>
@@ -55,41 +123,57 @@ def page(fname, title, body, lang="en", desc="AD Technology is a software compan
     p = os.path.join(OUT, fname); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(html)
 
-open(os.path.join(OUT, "style.css"), "w").write(CSS.strip()+"\n")
+open(os.path.join(OUT, "style.css"), "w").write(CSS.strip() + "\n")
+open(os.path.join(OUT, "favicon.svg"), "w").write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'))
 
-page("index.html", "AD Technology | Software company", f"""
-<div class="hero">
-<h1>We build and run software products.</h1>
-<p class="lead">AD Technology is a software company with offices in Miami and Istanbul. We design, build and operate our own digital products, from mobile apps to AI tools.</p>
-<p><a href="/contact.html">Get in touch</a></p>
-</div>
-<section>
-<h2>What we do</h2>
+HOME = f"""
+<section class="hero"><div class="wrap">
+<span class="pill">MIAMI · ISTANBUL</span>
+<h1>We build and run <span class="grad">software products</span> that solve real problems.</h1>
+<p>AD Technology is a product studio. We find a real problem, ship a focused product fast and grow it with our customers: mobile apps, web software and AI tools.</p>
+<div class="actions"><a class="btn btn-primary" href="#projects">See our projects</a><a class="btn btn-ghost" href="/contact.html">Work with us</a></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<p class="eyebrow">What we do</p>
+<h2>From first idea to a live product.</h2>
+<p class="sub">A small team that owns the whole product: research, design, engineering, launch and support.</p>
 <div class="grid">
-<div class="card"><h3>Product development</h3><p>We take an idea from first prototype to a live product with paying customers.</p></div>
-<div class="card"><h3>Mobile apps</h3><p>Native apps for iPhone and iPad, published on the Apple App Store.</p></div>
-<div class="card"><h3>Software and AI</h3><p>Web software and AI tools built for one clear customer problem.</p></div>
+<div class="card"><div class="icon">{ICON['build']}</div><h3>Product development</h3><p>We turn one clear customer problem into a working product, then improve it with real usage.</p></div>
+<div class="card"><div class="icon">{ICON['phone']}</div><h3>Mobile apps</h3><p>Native iPhone and iPad apps built with Swift and SwiftUI, published on the App Store.</p></div>
+<div class="card"><div class="icon">{ICON['ai']}</div><h3>Software and AI</h3><p>Web software and AI tools that save people time on work they do every day.</p></div>
 </div>
-</section>
-<section id="projects">
-<h2>Projects</h2>
+</div></section>
+
+<section class="section alt" id="projects"><div class="wrap">
+<p class="eyebrow">Projects</p>
+<h2>What we are building.</h2>
+<p class="sub">Each project starts small, with a handful of real customers, and grows from there.</p>
 <div class="grid">
-<div class="card"><span class="tag">Mobile app</span><h3>Toddler's Clock</h3><p>A picture clock for young children who cannot read numbers yet. For iPhone.</p><a href="/toddlers-clock/">Learn more</a></div>
-<div class="card"><span class="tag">In development</span><h3>New products</h3><p>We are building more products. Contact us to hear about them or to work with us.</p><a href="/contact.html">Contact</a></div>
+<div class="card project"><div><span class="tag">Mobile app · iPhone</span><div class="icon">{ICON['clock']}</div><h3>Toddler's Clock</h3><p>A picture clock for young children who can't read numbers yet. Parents set the day, the child sees what happens now.</p></div><a class="more" href="/toddlers-clock/">Learn more →</a></div>
+<div class="card project"><div><span class="tag soon">In development</span><div class="icon">{ICON['spark']}</div><h3>Next products</h3><p>New apps and AI tools are in the works. Get in touch to hear about them or to partner with us.</p></div><a class="more" href="/contact.html">Contact us →</a></div>
 </div>
-</section>
-<section>
-<h2>Our companies</h2>
+</div></section>
+
+<section class="section"><div class="wrap">
+<p class="eyebrow">Our companies</p>
+<h2>Two companies, one team.</h2>
+<p class="sub">We operate through a US corporation and a Turkish company.</p>
 <div class="grid">
-<div class="card"><h3>{INC_NAME}</h3><p>{INC_NOTE}</p><address>{addr(INC_ADDR)}</address><p>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a></p></div>
-<div class="card"><h3>{AS_NAME}</h3><p>Türkiye company. Istanbul.</p><address>{addr(AS_ADDR)}</address><p>MERSİS No: {AS_MERSIS}</p></div>
+<div class="card ent"><h3>{INC_NAME}</h3><p class="meta">{INC_NOTE}</p><address>{addr(INC_ADDR)}</address><p class="c">Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a><br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<div class="card ent"><h3>{AS_NAME}</h3><p class="meta">Türkiye company, Istanbul. MERSİS No: {AS_MERSIS}</p><address>{addr(AS_ADDR)}</address><p class="c">Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 </div>
-</section>
-""")
+</div></section>
+
+<section class="section tight"><div class="wrap">
+<div class="cta"><div><h2>Have a project or partnership in mind?</h2><p>We reply within 2 business days.</p></div><a class="btn btn-primary" href="mailto:{EMAIL}">Email us</a></div>
+</div></section>
+"""
+page("index.html", "AD Technology | We build and run software products", "", hero=HOME)
 
 page("about.html", "About | AD Technology", f"""
 <h1>About AD Technology</h1>
-<p class="lead">AD Technology is a software company. We design, build and operate our own digital products.</p>
+<p class="lead">AD Technology is a product studio. We design, build and operate our own software products, from Miami and Istanbul.</p>
 <h2>What we do</h2>
 <p>We build software products that solve one clear problem for one clear customer, and we run them ourselves: product, engineering, launch and support. Our work spans mobile apps, web software and AI tools.</p>
 <p>Our current projects include <a href="/toddlers-clock/">Toddler's Clock</a>, an iPhone app for families.</p>
