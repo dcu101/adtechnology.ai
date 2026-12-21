@@ -113,7 +113,7 @@ def page(fname, title, body, hero="", lang="en", desc=DEFAULT_DESC):
 <div class="top">
 <div><a class="brand" href="/">{LOGO}AD Technology</a><p>A product studio building and running its own software products, from Miami and Istanbul.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><strong>{INC_NAME}</strong><p>{INC_NOTE}</p><address>{addr(INC_ADDR)}</address><p>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a></p></div>
-<div><strong>{AS_NAME}</strong><address>{addr(AS_ADDR)}</address><p>MERSİS No: {AS_MERSIS}</p></div>
+<div><strong>{AS_NAME}</strong><address>{addr(AS_ADDR)}</address><p>MERSİS No: {AS_MERSIS}</p><p>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a></p></div>
 </div>
 <p class="small">© 2026 {INC_NAME} and {AS_NAME}. <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></p>
 </div></footer>
@@ -161,7 +161,7 @@ HOME = f"""
 <p class="sub">We operate through a US corporation and a Turkish company.</p>
 <div class="grid">
 <div class="card ent"><h3>{INC_NAME}</h3><p class="meta">{INC_NOTE}</p><address>{addr(INC_ADDR)}</address><p class="c">Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a><br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
-<div class="card ent"><h3>{AS_NAME}</h3><p class="meta">Türkiye company, Istanbul. MERSİS No: {AS_MERSIS}</p><address>{addr(AS_ADDR)}</address><p class="c">Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<div class="card ent"><h3>{AS_NAME}</h3><p class="meta">Türkiye company, Istanbul. MERSİS No: {AS_MERSIS}</p><address>{addr(AS_ADDR)}</address><p class="c">Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a><br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 </div>
 </div></section>
 
@@ -180,7 +180,7 @@ page("about.html", "About | AD Technology", f"""
 <h2>Our companies</h2>
 <div class="grid">
 <div class="card"><h3>{INC_NAME}</h3><p>Delaware corporation with its office in Miami, Florida. Software development and app publishing.</p><address>{addr(INC_ADDR)}</address><p>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a></p></div>
-<div class="card"><h3>{AS_NAME}</h3><p>Türkiye company. Software development and computer programming.</p><address>{addr(AS_ADDR)}</address><p>MERSİS No: {AS_MERSIS}</p></div>
+<div class="card"><h3>{AS_NAME}</h3><p>Türkiye company. Software development and computer programming.</p><address>{addr(AS_ADDR)}</address><p>MERSİS No: {AS_MERSIS}<br>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a></p></div>
 </div>
 """)
 
@@ -189,7 +189,7 @@ page("contact.html", "Contact | AD Technology", f"""
 <p class="lead">We answer business, partnership and press questions. Email is the fastest way to reach us. We reply within 2 business days.</p>
 <div class="grid">
 <div class="card"><h3>{INC_NAME} (United States)</h3><p>{INC_NOTE}</p><address>{addr(INC_ADDR)}</address><p>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a><br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
-<div class="card"><h3>{AS_NAME} (Türkiye)</h3><address>{addr(AS_ADDR)}</address><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<div class="card"><h3>{AS_NAME} (Türkiye)</h3><address>{addr(AS_ADDR)}</address><p>Phone: <a href="tel:{PHONE_US_TEL}">{PHONE_US}</a><br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 </div>
 <h2>App support</h2>
 <p>For help with one of our apps, see its support page, for example <a href="/support.html">Toddler's Clock support</a>.</p>
