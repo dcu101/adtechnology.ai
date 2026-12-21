@@ -4,7 +4,7 @@ INC_NAME = "AD Technology Inc."
 INC_ADDR = ["1110 Brickell Avenue, Suite 400 - #K-266", "Miami, FL 33131", "United States"]
 INC_NOTE = "A Delaware corporation (File No. 10478811). Office: Miami, Florida."
 AS_NAME = "AD TEKNOLOJİ ANONİM ŞİRKETİ"
-AS_ADDR = ["YALI MAH. MAREŞAL FEVZİ ÇAKMAK CAD. NO: 54 İÇ KAPI NO: 1", "MALTEPE / İSTANBUL", "Türkiye"]
+AS_ADDR = ["YALI MAH. MAREŞAL FEVZİ ÇAKMAK CAD. NO: 54 İÇ KAPI NO: 1", "34844 MALTEPE / İSTANBUL", "Türkiye"]
 AS_MERSIS = "0091129456700001"
 PHONE_US = "+1 (954) 354-6915"; PHONE_US_TEL = "+19543546915"
 EMAIL = "dcu@adtechnology.ai"
